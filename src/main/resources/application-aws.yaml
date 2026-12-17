@@ -1,0 +1,20 @@
+# Active on ECS. The task definition provides DB_HOST, DB_NAME and DB_SECRET_ARN.
+spring:
+  datasource:
+    # Reads the credentials from Secrets Manager on connect, so RDS can rotate them without a redeployment.
+    driver-class-name: com.amazonaws.secretsmanager.sql.AWSSecretsManagerPostgreSQLDriver
+    url: jdbc-secretsmanager:postgresql://${DB_HOST}:5432/${DB_NAME}?sslmode=${DB_SSL_MODE:require}
+    username: ${DB_SECRET_ARN}
+    hikari:
+      maximum-pool-size: 10
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+logging:
+  structured:
+    format:
+      console: logstash
+
+springdoc:
+  api-docs:
+    enabled: false
