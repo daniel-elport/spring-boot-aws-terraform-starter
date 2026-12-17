@@ -88,6 +88,11 @@ terraform destroy -var image=none
 The bootstrap part stays, so you can deploy again later. It costs next to nothing. To remove it too, empty the state
 bucket and run `terraform destroy` in `infra/bootstrap`.
 
+### Ask an agent how it is doing
+
+[aws-health-monitor-agent](https://github.com/daniel-elport/aws-health-monitor-agent) explains in plain words what is
+wrong with a service. The output `health_monitor_agent` contains everything it needs to watch this one.
+
 ## What it costs
 
 Load balancer, database, container and canary are billed while they exist, whether anyone uses them or not. My estimate

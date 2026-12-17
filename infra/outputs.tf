@@ -22,3 +22,15 @@ output "name" {
   description = "Name of the ECS cluster and service."
   value       = var.name
 }
+
+output "health_monitor_agent" {
+  description = "Entry for aws-health-monitor-agent, so that it can watch this service."
+  value = {
+    alarm_prefix  = "${var.name}-"
+    log_group     = module.service.log_group
+    load_balancer = module.service.load_balancer_arn_suffix
+    ecs_cluster   = var.name
+    ecs_service   = var.name
+    db_instance   = var.name
+  }
+}
