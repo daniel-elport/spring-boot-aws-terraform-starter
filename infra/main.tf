@@ -31,3 +31,15 @@ module "service" {
     secret_arn = module.database.secret_arn
   }
 }
+
+module "observability" {
+  source = "./modules/observability"
+
+  name                     = var.name
+  region                   = var.region
+  url                      = module.service.url
+  load_balancer            = module.service.load_balancer_arn_suffix
+  target_group             = module.service.target_group_arn_suffix
+  alarm_email              = var.alarm_email
+  permissions_boundary_arn = var.permissions_boundary_arn
+}
